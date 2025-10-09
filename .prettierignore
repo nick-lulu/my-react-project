@@ -1,0 +1,8 @@
+**/*.js
+**/*.cjs
+**/*.mjs
+**/*.ts
+**/*.jsx
+**/*.tsx
+!eslint.config.*
+!vite.config.js

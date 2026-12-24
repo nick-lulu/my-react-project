@@ -1,5 +1,7 @@
 # 每日一课 · K 线复盘
 
+[公开互动复盘网页 ↗](https://htmlpreview.github.io/?https://github.com/nick-lulu/my-react-project/blob/main/daily-review/index.html)　·　免登录，使用 GitHub HTML Preview
+
 [打开互动图表与个人复盘 ↗](https://nick-chart-notes-2412.nickhan0228.chatgpt.site)　·　需用站点所有者账号登录
 
 上海时间 21:00 左右更新　/　最新课程在前　/　公开版仅收录学习笔记

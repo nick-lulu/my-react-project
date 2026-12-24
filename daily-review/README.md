@@ -1,6 +1,8 @@
-# 每日一课 · K 线复盘
+# Trading Lab 2.0 · 每日一课
 
-[公开互动复盘网页 ↗](https://htmlpreview.github.io/?https://github.com/nick-lulu/my-react-project/blob/main/daily-review/index.html)　·　免登录，使用 GitHub HTML Preview
+[打开互动复盘网页 ↗](https://nick-lulu.github.io/my-react-project/daily-review/)　·　[1.0 源码存档](https://github.com/nick-lulu/my-react-project/blob/e8584e2f520da1ff8c3a0c45ffaf362a1bbf46fa/daily-review/index.html)
+
+31 节练习按上海日期切换。答题记录和笔记仅存本机浏览器，模拟统计不读取账户。
 
 [打开互动图表与个人复盘 ↗](https://nick-chart-notes-2412.nickhan0228.chatgpt.site)　·　需用站点所有者账号登录
 

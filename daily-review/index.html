@@ -1,0 +1,61 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>每日一课 · K 线复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0b1018;color:#edf2fc;font:16px/1.65 system-ui,sans-serif;max-width:1150px;padding:0 4% 50px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px;border-bottom:1px solid #253043}strong{color:#57e1bb}small,nav,footer{color:#a0aec5;font-size:14px}h1{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:10px 0 22px}nav{margin-top:26px}button,select{background:#1d293c;color:#dfe8f8;border:1px solid #344158;padding:9px 13px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}button:hover,button.active{background:#62e1bc;color:#071714;border-color:transparent}article,aside,section{background:#121b29;border:1px solid #253145;border-radius:18px;padding:22px}main{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}svg{display:block;width:100%;margin:12px 0}h2{font-size:20px;margin:5px 0}p{margin:8px 0;color:#c4cfe2}section,footer{margin-top:16px}aside button{display:block;width:100%;margin-top:10px;text-align:left}.steps{display:flex;gap:6px}.steps button{flex:1;padding:9px 2px}#note{min-height:54px}#days{display:flex;gap:7px;overflow:auto;padding:10px 0;scrollbar-width:thin}#days button{flex:none}#days .now{border-color:#61e5bc}#answer{color:#72e4c4}b{letter-spacing:.03em}summary{cursor:pointer;color:#abc1e1}details{margin-top:14px}#brand{display:flex;align-items:center;gap:10px}i{display:block;width:27px;height:29px;background:linear-gradient(90deg,#62e1bc 23%,transparent 23% 38%,#62e1bc 38% 61%,transparent 61% 76%,#62e1bc 76%);clip-path:polygon(0 55%,38% 55%,38% 22%,76% 22%,76% 0,100% 0,100% 76%,61% 76%,61% 100%,0 100%)}@media(max-width:780px){main{display:block}aside{margin-top:14px}article,aside,section{padding:15px}header{height:62px}nav{margin-top:16px}.row{flex-wrap:wrap}#note{min-height:78px}}
+</style>
+<header><b id=brand><i></i>K 线复盘</b><small>每日一课　/　上海时间</small></header>
+<nav><strong id=day></strong><button id=today>回到今天</button></nav><h1 id=title></h1>
+<main><article><div class=row><b>走势示例 <small>5 分钟</small></b><button id=hide>隐藏后续走势</button></div>
+<svg viewBox="0 0 560 300" id=chart role=img aria-label="示例走势示意，突破前高后短暂回落，再次上行"></svg>
+<div class=steps><button>① 前高</button><button>② 买入标记</button><button>③ 卖出标记</button></div><p id=note></p>
+<small>教学示意图 · B 和 S 表示假设的买卖时段，不代表实际成交。</small></article>
+<aside><strong>一分钟自测</strong><h2 id=q></h2><div id=opts></div><p id=answer aria-live=polite></p><details><summary>价差是怎么产生的？</summary><p>若 B 是开多、S 是平多，价格越过前高，短暂回落仍在前高之上，又向上拉升。持仓覆盖了这段价差，就能产生毛利。</p><p>净收益还要核对成交均价、数量和费用。两个买入标记也可能来自拆单。</p></details></aside></main>
+<section><div class=row><b>学习日历</b><small>12.24 — 01.23　·　31 课</small></div><div id=days></div><p id=lesson></p></section>
+<footer><a style="color:#62e1bc" href="https://github.com/nick-lulu/my-react-project/tree/main/daily-review">查看每日总结 ↗</a> · 不连接交易账户 · 模拟练习无需开仓</footer>
+<script>
+const $=id=>document.getElementById(id),lessons=`先遮住最后一根 K 线|第一个 B 出现时，能确定什么？|价格已越过前高|这一根最终收涨|示例右侧尚余 1 分 35 秒。先说当时已知的事实，再看后续。 
+辨认前高|前高取哪一点？|前一段峰值的上影顶端|全图最后的价格|在两个 B 左侧找局部高点，比较后面的价格是否越过它。
+读懂回落|红色小实体代表什么？|该周期收盘低于开盘|整个趋势已经反转|比较这根已收盘红线与前高的位置，区分局部回落和趋势判断。
+辨认均线排列|示例中哪条均线更高？|EMA21|EMA56|0.10275 高于 0.10105。示例里的均线值会随行情变化。
+区分突破与收盘|盘中越过前高能说明什么？|曾经越过|必定收在上方|分别记录最高价和收盘价，未收盘时后者留空。
+成交量的分母|22.5M 约为 11.3M 的几倍？|2 倍|4 倍|成交量体现活跃程度，无法单独说明谁将赢。
+第一周回看|复盘时先看什么？|当时写下的理由|最后的利润|遮住结果，写一条当时无法知道的信息。
+理解 RSI|RSI 高能确定反转吗？|不能|能|强趋势里 RSI 可以长时间维持高位。
+重复信息|RSI 和随机 RSI 独立吗？|后者用到了前者|完全独立|同源指标同时升高不能当成两份独立证据。
+对齐周期|5 分钟上涨能证明日线也涨吗？|不能|能|先标明每条结论对应的时间窗口。
+认识影线|长上影能证明有人操纵吗？|不能|能|影线记录价格范围，交易动机需要其他证据。
+理解涨幅|示例中的 34.73% 属于谁？|市场行情|我的账户|行情变化与个人收益需要分开记录。
+寻找反例|只收集赢单会怎样？|高估方法表现|准确算出胜率|保留同类亏损和未参与的样本。
+第二周回看|怎样减少事后解释？|先写再揭晓|看完再猜|把前两周的观察按事实和推断分类。
+识别成交标记|两个 B 能证明主动加仓吗？|不能|能|一张订单也可能有多次成交，核对订单号。
+区分方向|卖出一定是做空吗？|也可能平多|一定做空|核对持仓方向与开平标记。
+计算均价|不同数量成交如何平均？|按数量加权|直接平均|成交总额除以成交总量，分开计算买与卖。
+核对成本|价差是净收益吗？|还需核对费用|就是净收益|核对手续费与资金费收支，避免重复扣减。
+分清浮盈|持仓浮盈可以当已实现吗？|不可以|可以|分开记未平仓和已平仓结果。
+认识杠杆|杠杆能提升判断准确率吗？|不能|能|杠杆会放大盈亏。使用历史图练习即可。
+第三周回看|缺失的费用填什么？|待核对|零|回查记录，把未知项从汇总中单独列出。
+样本大小|一次盈利能验证方法吗？|不能|能|一个样本无法估计长期稳定性。
+理解胜率|十笔七胜能证明赚钱了吗？|还要看盈亏金额|已经证明|七次各赚一元、三次各亏三元，合计亏两元。
+理解回撤|从 100 降到 80 回撤多少？|20%|25%|以此前峰值为分母，计算下降幅度。
+恢复成本|80 回到 100 要涨多少？|25%|20%|损失和恢复用的分母不同。
+辨认追涨冲动|害怕错过是哪类信息？|心理感受|市场证据|给冲动打分，记录当时想法，不需要交易。
+避免回本冲动|上一笔亏损会提高下一次胜率吗？|没有这个依据|会|把还款需求与行情观察分开。
+第四周回看|怎样检验规则？|使用没看过的样本|反复看赢单|先固定观察条件，再检查新样本。
+核对记录|重复示例怎么算？|同一笔去重|每张算一笔|用时间和订单号核对，避免重复累计。
+检验判断|怎样表达不确定性？|写下能推翻判断的证据|只写信心|为本月最有把握的一次判断找反例。
+月度总结|值得保留的习惯是什么？|先记录依据再看结果|凭利润评价一切|选出一个经得起核查的习惯和一个需要改进的地方。`.trim().split('\n').map(x=>x.split('|'))
+let phase=2,idx,now;const steps=[...document.querySelectorAll('.steps button')]
+function draw(n){phase=n;steps.forEach((b,i)=>b.className=i===n?'active':'');$('hide').textContent=n===2?'隐藏后续走势':'显示完整走势'
+let s='';for(let [y,v] of [[42,'0.10930'],[159,'0.10419'],[225,'0.10132']])s+='<path stroke="#35435a" stroke-dasharray="4 5" d="M0 '+y+'H473"/><text x="480" y="'+(y+5)+'" fill="#adbed5" font-size="18">'+v+'</text>'
+let a=[[272,260,245,279],[260,230,220,266],[230,242,223,258],[242,226,211,248],[226,210,199,229],[210,159,149,214],[159,166,145,183],[166,206,163,221],[206,209,204,225],[209,210,207,224],[210,217,205,231],[217,210,198,225],[210,211,201,225],[211,183,178,214],[183,117,111,194],[117,130,108,139],[130,55,42,132]]
+a.slice(0,[14,15,17][n]).forEach(([o,c,h,l],i)=>{let x=13+i*27,k=c<o?'#47d5ac':'#ff657d';s+='<path stroke="'+k+'" stroke-width="2" d="M'+x+' '+h+'V'+l+' M'+x+' '+o+'V'+c+'"/><rect fill="'+k+'" x="'+(x-9)+'" y="'+Math.min(o,c)+'" width="18" height="'+Math.max(3,Math.abs(o-c))+'"/>'})
+s+='<path d="M175 145H464" stroke="#fac263" stroke-width="2" stroke-dasharray="6 5"/><text x="135" y="126" font-size="19" fill="#fac263">前高</text>'
+for(let [x,y,t] of [[418,168,'B'],[445,151,'B'],[445,20,'S']].slice(0,[0,1,3][n]))s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(t==='S'?'#ff8392':'#66ebc3')+'"/><text x="'+x+'" y="'+(y+7)+'" font-size="19" font-weight="bold" text-anchor="middle">'+t+'</text>'
+$('chart').innerHTML=s;$('note').textContent=['先看金色虚线。前一次冲高后回落，右侧一根大阳线重新越过这个位置。','第一个 B 所在的 5 分钟已暂时遮住。前一根已突破前高，但后面能走多远还不知道。','若先买开多、再卖平多，潜在的毛利来自突破后继续上涨的那一段。'][n]}
+steps.forEach((b,i)=>b.onclick=()=>draw(i));$('hide').onclick=()=>draw(phase===2?1:2)
+function show(i){idx=i;let [t,q,a,b,l]=lessons[i];$('title').textContent=t;$('day').textContent='DAY '+String(i+1).padStart(2,'0')+'　/　'+new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10);$('q').textContent=q;$('lesson').textContent=l;$('answer').textContent='';$('opts').replaceChildren();for(let v of (i%3===0||i%5===0?[b,a]:[a,b])){let el=document.createElement('button');el.textContent=v;el.onclick=()=>{$('answer').textContent=(v===a?'答对了。':'再想一下。')+l};$('opts').append(el)}
+Array.from($('days').children).forEach((el,j)=>{el.className=(j===i?'active ':'')+(j===now?'now':'');if(i===j)$('days').scrollLeft=el.offsetLeft-$('days').offsetLeft-80});draw(2)}
+lessons.forEach((_,i)=>{let b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.onclick=()=>show(i);$('days').append(b)})
+function tick(){let d=Math.min(30,Math.max(0,Math.floor((Date.now()+28800000-Date.UTC(2026,11,24))/86400000)));if(d!==now){now=d;show(d)}}
+tick();setInterval(tick,30000);$('today').onclick=()=>show(now)
+
+</script></html>

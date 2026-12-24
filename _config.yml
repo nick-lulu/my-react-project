@@ -1,0 +1,13 @@
+title: 每日一课
+baseurl: /my-react-project
+exclude:
+  - "mithra-hair"
+  - "src"
+  - "public"
+  - "node_modules"
+  - "package.json"
+  - "package-lock.json"
+  - "README.md"
+  - "index.html"
+include:
+  - daily-review/index.html

@@ -1,21 +1,22 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>每日一课 · K 线复盘</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Trading Lab 2.0 · 每日一课</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#0b1018;color:#edf2fc;font:16px/1.65 system-ui,sans-serif;max-width:1150px;padding:0 4% 50px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px;border-bottom:1px solid #253043}strong{color:#57e1bb}small,nav,footer{color:#a0aec5;font-size:14px}h1{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:10px 0 22px}nav{margin-top:26px}button,select{background:#1d293c;color:#dfe8f8;border:1px solid #344158;padding:9px 13px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}button:hover,button.active{background:#62e1bc;color:#071714;border-color:transparent}article,aside,section{background:#121b29;border:1px solid #253145;border-radius:18px;padding:22px}main{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}svg{display:block;width:100%;margin:12px 0}h2{font-size:20px;margin:5px 0}p{margin:8px 0;color:#c4cfe2}section,footer{margin-top:16px}aside button{display:block;width:100%;margin-top:10px;text-align:left}.steps{display:flex;gap:6px}.steps button{flex:1;padding:9px 2px}#note{min-height:54px}#days{display:flex;gap:7px;overflow:auto;padding:10px 0;scrollbar-width:thin}#days button{flex:none}#days .now{border-color:#61e5bc}#answer{color:#72e4c4}b{letter-spacing:.03em}summary{cursor:pointer;color:#abc1e1}details{margin-top:14px}#brand{display:flex;align-items:center;gap:10px}i{display:block;width:27px;height:29px;background:linear-gradient(90deg,#62e1bc 23%,transparent 23% 38%,#62e1bc 38% 61%,transparent 61% 76%,#62e1bc 76%);clip-path:polygon(0 55%,38% 55%,38% 22%,76% 22%,76% 0,100% 0,100% 76%,61% 76%,61% 100%,0 100%)}@media(max-width:780px){main{display:block}aside{margin-top:14px}article,aside,section{padding:15px}header{height:62px}nav{margin-top:16px}.row{flex-wrap:wrap}#note{min-height:78px}}
-</style>
-<header><b id=brand><i></i>K 线复盘</b><small>每日一课　/　上海时间</small></header>
+a{color:#62e1bc}main>*{min-width:0}#days{max-width:100%}#brand{flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metrics div{border-left:2px solid #37506c;padding-left:12px}.metrics b{display:block;font-size:22px}#days .done{box-shadow:inset 0 -3px #62e1bc}#days .miss{box-shadow:inset 0 -3px #ff8392}#errors button{margin:5px 6px 5px 0}#practice{margin:0 0 18px;color:#d1dbec}h1{margin-bottom:6px}details p{font-size:16px}textarea{width:100%;background:#0b1018;border:1px solid #344158;border-radius:10px;color:white;padding:14px;font:inherit}#sim{font:inherit;width:100%;background:#0b1018;color:white;border:1px solid #344158;border-radius:10px;padding:12px}#table{font-size:15px;color:#aac2de}button:focus-visible{outline:2px solid #ffc857}</style>
+<header><b id=brand><i></i>Trading Lab <strong>2.0</strong></b><small>每日一课</small></header>
 <nav><strong id=day></strong><button id=today>回到今天</button></nav><h1 id=title></h1>
-<main><article><div class=row><b>走势示例 <small>5 分钟</small></b><button id=hide>隐藏后续走势</button></div>
-<svg viewBox="0 0 560 300" id=chart role=img aria-label="示例走势示意，突破前高后短暂回落，再次上行"></svg>
-<div class=steps><button>① 前高</button><button>② 买入标记</button><button>③ 卖出标记</button></div><p id=note></p>
-<small>教学示意图 · B 和 S 表示假设的买卖时段，不代表实际成交。</small></article>
-<aside><strong>一分钟自测</strong><h2 id=q></h2><div id=opts></div><p id=answer aria-live=polite></p><details><summary>价差是怎么产生的？</summary><p>若 B 是开多、S 是平多，价格越过前高，短暂回落仍在前高之上，又向上拉升。持仓覆盖了这段价差，就能产生毛利。</p><p>净收益还要核对成交均价、数量和费用。两个买入标记也可能来自拆单。</p></details></aside></main>
-<section><div class=row><b>学习日历</b><small>12.24 — 01.23　·　31 课</small></div><div id=days></div><p id=lesson></p></section>
+<p id=practice></p><main><article><div class=row><b>双路径回放 <small>5 分钟 · 模拟</small></b><button id=hide>隐藏后续走势</button></div>
+<svg viewBox="0 0 560 300" id=chart role=img aria-label="模拟价格与局部前高"></svg>
+<div class=steps><button>突破之前</button><button>遮住后续</button><button>走势 A</button><button>走势 B</button></div><p id=note></p>
+<small>两条路径的前 15 根完全相同。切换 A、B，比较最后两根的收盘位置。</small></article>
+<aside><strong>一分钟自测</strong><h2 id=q></h2><div id=opts></div><p id=answer aria-live=polite></p><details><summary>查看反例与验证方法</summary><p id=counter></p></details><details><summary>多周期对照练习</summary><p>模拟同一时刻，1 分钟 RSI 为 78，15 分钟 RSI 为 45。前者反映短时上涨，后者仍低于 50。两个窗口覆盖的时间不同。</p><p>分别记下周期、参数、收盘状态。把短线反弹直接写成大周期反转，会漏掉哪些信息？</p><a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/rsi">RSI 参考资料 ↗</a></details></aside></main>
+<section><div class=row><b>学习日历</b><small>12.24 — 01.23　·　31 课</small></div><div id=days></div><div class=metrics><div><small>已答题</small><b id=count></b></div><div><small>首次答对</small><b id=rate></b></div><div><small>首次答错</small><b id=wrong></b></div></div><div id=errors></div><p id=lesson></p><label for=memo>复盘笔记</label><textarea id=memo rows=2 placeholder="我看到的事实是……如果出现……我会修正判断。"></textarea><small id=status></small></section>
+<section><div class=row><b>模拟统计练习</b><button id=example>载入示例</button></div><p>按时间输入每笔模拟净盈亏，用逗号分隔。初始模拟权益为 1,000，单位相同，零计入总笔数。</p><input aria-label="模拟净盈亏" id=sim placeholder="例如 30, -20, 10, -40"><p id=table aria-live=polite></p><small>盈亏比 = 平均盈利 ÷ 平均亏损绝对值。样本期望值取每笔净盈亏均值。回撤按每笔结束后的权益相对历史峰值计算。</small></section>
 <footer><a style="color:#62e1bc" href="https://github.com/nick-lulu/my-react-project/tree/main/daily-review">查看每日总结 ↗</a> · 不连接交易账户 · 模拟练习无需开仓</footer>
 <script>
-const $=id=>document.getElementById(id),lessons=`先遮住最后一根 K 线|第一个 B 出现时，能确定什么？|价格已越过前高|这一根最终收涨|示例右侧尚余 1 分 35 秒。先说当时已知的事实，再看后续。 
-辨认前高|前高取哪一点？|前一段峰值的上影顶端|全图最后的价格|在两个 B 左侧找局部高点，比较后面的价格是否越过它。
+const $=id=>document.getElementById(id),lessons=`先遮住最后一根 K 线|第 15 根收盘时，能确定什么？|价格已越过前高|下一根一定收涨|两种走势在此处都已突破前高。先说当时已知的事实，再看后续。 
+辨认前高|前高取哪一点？|前一段峰值的上影顶端|全图最后的价格|在突破之前找局部高点，比较后面的价格是否越过它。
 读懂回落|红色小实体代表什么？|该周期收盘低于开盘|整个趋势已经反转|比较这根已收盘红线与前高的位置，区分局部回落和趋势判断。
-辨认均线排列|示例中哪条均线更高？|EMA21|EMA56|0.10275 高于 0.10105。示例里的均线值会随行情变化。
+辨认均线排列|EMA21 为 0.10275，EMA56 为 0.10105，哪条更高？|EMA21|EMA56|0.10275 高于 0.10105。示例里的均线值会随行情变化。
 区分突破与收盘|盘中越过前高能说明什么？|曾经越过|必定收在上方|分别记录最高价和收盘价，未收盘时后者留空。
 成交量的分母|22.5M 约为 11.3M 的几倍？|2 倍|4 倍|成交量体现活跃程度，无法单独说明谁将赢。
 第一周回看|复盘时先看什么？|当时写下的理由|最后的利润|遮住结果，写一条当时无法知道的信息。
@@ -23,7 +24,7 @@ const $=id=>document.getElementById(id),lessons=`先遮住最后一根 K 线|第
 重复信息|RSI 和随机 RSI 独立吗？|后者用到了前者|完全独立|同源指标同时升高不能当成两份独立证据。
 对齐周期|5 分钟上涨能证明日线也涨吗？|不能|能|先标明每条结论对应的时间窗口。
 认识影线|长上影能证明有人操纵吗？|不能|能|影线记录价格范围，交易动机需要其他证据。
-理解涨幅|示例中的 34.73% 属于谁？|市场行情|我的账户|行情变化与个人收益需要分开记录。
+理解涨幅|币种的 24 小时涨幅属于谁？|市场行情|我的账户|行情变化与个人收益需要分开记录。
 寻找反例|只收集赢单会怎样？|高估方法表现|准确算出胜率|保留同类亏损和未参与的样本。
 第二周回看|怎样减少事后解释？|先写再揭晓|看完再猜|把前两周的观察按事实和推断分类。
 识别成交标记|两个 B 能证明主动加仓吗？|不能|能|一张订单也可能有多次成交，核对订单号。
@@ -40,20 +41,64 @@ const $=id=>document.getElementById(id),lessons=`先遮住最后一根 K 线|第
 辨认追涨冲动|害怕错过是哪类信息？|心理感受|市场证据|给冲动打分，记录当时想法，不需要交易。
 避免回本冲动|上一笔亏损会提高下一次胜率吗？|没有这个依据|会|把还款需求与行情观察分开。
 第四周回看|怎样检验规则？|使用没看过的样本|反复看赢单|先固定观察条件，再检查新样本。
-核对记录|重复示例怎么算？|同一笔去重|每张算一笔|用时间和订单号核对，避免重复累计。
+核对记录|重复成交截图怎么算？|同一笔去重|每张算一笔|用时间和订单号核对，避免重复累计。
 检验判断|怎样表达不确定性？|写下能推翻判断的证据|只写信心|为本月最有把握的一次判断找反例。
 月度总结|值得保留的习惯是什么？|先记录依据再看结果|凭利润评价一切|选出一个经得起核查的习惯和一个需要改进的地方。`.trim().split('\n').map(x=>x.split('|'))
+const drills=`在第 15 根暂停，写下你能确认的一件事。|两种结局都能从同一段突破开始。比较 A、B 最后一根的收盘。
+先找前高，再看收盘有没有越过它。|走势 B 的影线更高，但收盘回到前高下方。盘中越过和收盘站稳要分别记录。
+对比 A、B 第 16 根的实体和位置。|两根都是红色，收盘却分处前高两侧。只记颜色会漏掉差别。
+把两条均线从高到低写下来。|高低顺序相同的两条均线也可能都在下降。再比较上一周期数值。
+比较走势 B 的最高价与收盘价。|只看上影可能把冲高回落误写成收盘突破。
+用同一种计量单位计算量比。|一根未结束的线与完整周期不等长。先标记已过时间，等周期结束再核对。
+找一条你在揭晓走势前就写过的判断。|如果把 A 换成 B，你对当时证据的评分会改变吗？
+用下方多周期练习解释 RSI 78。|强趋势里 RSI 可以持续超过 70。找一段高位持续的样本对照。
+列出 RSI 和 StochRSI 各自使用的输入。|StochRSI 取决于 RSI 在近期区间的位置，两者同时走高也可能来自同一次上涨。
+把 15 根连续的 1 分钟线合并成一根 15 分钟线。|中间冲高又回落，最后可能只留下上影。核对起止时间对齐。
+描述长上影，只写能观察到的价格。|不同参与者的交易可以形成相同的影线，图上看不到各自动机。
+分别写下行情窗口和持仓窗口。|全天上涨时，若只覆盖回落时段，多头仍可能亏损。
+收集相同条件、不同结局的两段图。|若删去走势 B，样本会系统性偏向上涨。保留筛选条件。
+写一条能在后续两根内核对的观察。|“可能涨”无法评分。改成“第二根收盘高于第 15 根收盘”再比对。
+核对成交笔数和订单笔数。|同一委托分两次成交，可以显示两个标记。按订单号分组。
+把买卖方向与开平仓分开记录。|卖出既可能减少多头，也可能增加空头。缺持仓记录时标记未知。
+模拟 1 份成交价 10，3 份成交价 14，计算成本。|简单平均是 12，实际加权均价是 13。用总额 52 除以 4 复核。
+从毛利 5 中扣除手续费 3 和资金费支出 3。|净额为负 1。若账单已含费用，再扣一次会低估收益。
+给浮盈和已结算净收益各设一栏。|未平仓时浮盈可以回落到零。对照平仓后的账单。
+比较同样标的变动下的不同名义敞口。|价格变动 1% 时，线性名义敞口 100 与 500 的毛盈亏幅度为 1 和 5，方向判断没有改变。
+挑出三个没核对的数据项。|费用未知就不能确认净额。保留空值，补齐后再重算。
+比较 1 次答对和 20 次答对所需的样本信息。|只报正确次数缺少总次数。记录分子、分母与筛选标准。
+在统计练习中输入 1,1,1,1,1,1,1,-3,-3,-3。|胜率 70%，合计却亏 2。核对单次损失对总额的影响。
+在统计练习中输入 250,-250。|最终回到起点，途中仍有 20% 的峰值回撤。期末余额不能替代完整路径。
+用 80 作分母，算恢复到 100 需要多少涨幅。|先跌 20% 再涨 20% 只回到 96。用相同起点复算。
+写下看到走势 A 时最想做的动作。|切换到走势 B，辨认冲动来自已知信号还是事后结果。
+把上一笔的结果遮住，重新评价同一段走势。|前一笔损失不会改变这段 K 线的数值。对照两次判断的差异。
+留出一段从未看过的行情验证。|反复修改条件直到旧图全部答对，可能只是记住了旧样本。
+检查一天里的重复记录。|同一笔的两张截图只计一次。不同成交不能只凭时间接近就合并。
+写出一条足以推翻你判断的观察。|若假设后两根都收在前高上方，走势 B 第一根就能推翻它。
+回看首次答错的问题，挑一项重新解释。|只看最后一次满分会掩盖第一次误判。保留初次记录和修正理由。`.split('\n').map(x=>x.split('|'))
+let data={scores:{},notes:{}},local=true
+try{let raw=localStorage.getItem('lab2review');if(raw)data=JSON.parse(raw)}catch{local=false}
+function save(){try{localStorage.setItem('lab2review',JSON.stringify(data))}catch{local=false}statusText()}
+function statusText(){$('status').textContent=local?'笔记和首次答题记录仅存本浏览器，不跨设备同步。':'当前浏览器无法保存，刷新后记录会消失。'}
+function refresh(){$('practice').textContent=drills[idx][0];$('counter').textContent=drills[idx][1];$('memo').value=data.notes[idx]||'';statusText()}
+$('memo').oninput=()=>{data.notes[idx]=$('memo').value;save()}
+function stats(){let keys=Object.keys(data.scores),ok=keys.filter(i=>data.scores[i]).length;$('count').textContent=keys.length+'/31';$('rate').textContent=keys.length?Math.round(ok/keys.length*100)+'%':'—';$('wrong').textContent=keys.length-ok;$('errors').replaceChildren()
+for(let k of keys){let b=$('days').children[k];b.classList.add(data.scores[k]?'done':'miss');if(!data.scores[k]){let btn=document.createElement('button');btn.textContent='重练 '+(+k+1)+' · '+lessons[k][0];btn.onclick=()=>{show(+k);$('title').scrollIntoView()};$('errors').append(btn)}}}
+function calculate(){let v=$('sim').value.trim(),out=$('table');if(!v){out.textContent='输入模拟数据或载入示例。';return}let a=v.split(/[,，\s]+/).map(x=>x?Number(x):NaN);if(!a.every(Number.isFinite)){out.textContent='请检查输入，使用数字和逗号。';return}
+let eq=1000,peak=eq,dd=0,w=a.filter(x=>x>0),loss=a.filter(x=>x<0),avg=x=>x.reduce((p,q)=>p+q,0)/x.length
+for(let x of a){eq+=x;if(eq<0||!Number.isFinite(eq)){out.textContent='请检查模拟权益，余额不能为负或超出范围。';return}peak=Math.max(peak,eq);dd=Math.max(dd,1-eq/peak)}
+out.textContent=a.length+' 笔　·　胜率 '+(100*w.length/a.length).toFixed(1)+'%　·　盈亏比 '+(w.length&&loss.length?(-avg(w)/avg(loss)).toFixed(2):'—')+'　·　每笔均值 '+avg(a).toFixed(2)+'　·　最大回撤 '+(100*dd).toFixed(2)+'%　·　净额 '+(eq-1000).toFixed(2)}
+$('sim').oninput=calculate;$('example').onclick=()=>{$('sim').value='1,1,1,1,1,1,1,-3,-3,-3';calculate()};calculate()
 let phase=2,idx,now;const steps=[...document.querySelectorAll('.steps button')]
-function draw(n){phase=n;steps.forEach((b,i)=>b.className=i===n?'active':'');$('hide').textContent=n===2?'隐藏后续走势':'显示完整走势'
+function draw(n){phase=n;steps.forEach((b,i)=>b.className=i===n?'active':'');$('hide').textContent=n>=2?'隐藏后续走势':'查看走势 A'
 let s='';for(let [y,v] of [[42,'0.10930'],[159,'0.10419'],[225,'0.10132']])s+='<path stroke="#35435a" stroke-dasharray="4 5" d="M0 '+y+'H473"/><text x="480" y="'+(y+5)+'" fill="#adbed5" font-size="18">'+v+'</text>'
 let a=[[272,260,245,279],[260,230,220,266],[230,242,223,258],[242,226,211,248],[226,210,199,229],[210,159,149,214],[159,166,145,183],[166,206,163,221],[206,209,204,225],[209,210,207,224],[210,217,205,231],[217,210,198,225],[210,211,201,225],[211,183,178,214],[183,117,111,194],[117,130,108,139],[130,55,42,132]]
-a.slice(0,[14,15,17][n]).forEach(([o,c,h,l],i)=>{let x=13+i*27,k=c<o?'#47d5ac':'#ff657d';s+='<path stroke="'+k+'" stroke-width="2" d="M'+x+' '+h+'V'+l+' M'+x+' '+o+'V'+c+'"/><rect fill="'+k+'" x="'+(x-9)+'" y="'+Math.min(o,c)+'" width="18" height="'+Math.max(3,Math.abs(o-c))+'"/>'})
+if(n===3)a.splice(15,2,[117,155,106,163],[155,199,150,211])
+a.slice(0,[14,15,17,17][n]).forEach(([o,c,h,l],i)=>{let x=13+i*27,k=c<o?'#47d5ac':'#ff657d';s+='<path stroke="'+k+'" stroke-width="2" d="M'+x+' '+h+'V'+l+' M'+x+' '+o+'V'+c+'"/><rect fill="'+k+'" x="'+(x-9)+'" y="'+Math.min(o,c)+'" width="18" height="'+Math.max(3,Math.abs(o-c))+'"/>'})
 s+='<path d="M175 145H464" stroke="#fac263" stroke-width="2" stroke-dasharray="6 5"/><text x="135" y="126" font-size="19" fill="#fac263">前高</text>'
-for(let [x,y,t] of [[418,168,'B'],[445,151,'B'],[445,20,'S']].slice(0,[0,1,3][n]))s+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(t==='S'?'#ff8392':'#66ebc3')+'"/><text x="'+x+'" y="'+(y+7)+'" font-size="19" font-weight="bold" text-anchor="middle">'+t+'</text>'
-$('chart').innerHTML=s;$('note').textContent=['先看金色虚线。前一次冲高后回落，右侧一根大阳线重新越过这个位置。','第一个 B 所在的 5 分钟已暂时遮住。前一根已突破前高，但后面能走多远还不知道。','若先买开多、再卖平多，潜在的毛利来自突破后继续上涨的那一段。'][n]}
-steps.forEach((b,i)=>b.onclick=()=>draw(i));$('hide').onclick=()=>draw(phase===2?1:2)
-function show(i){idx=i;let [t,q,a,b,l]=lessons[i];$('title').textContent=t;$('day').textContent='DAY '+String(i+1).padStart(2,'0')+'　/　'+new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10);$('q').textContent=q;$('lesson').textContent=l;$('answer').textContent='';$('opts').replaceChildren();for(let v of (i%3===0||i%5===0?[b,a]:[a,b])){let el=document.createElement('button');el.textContent=v;el.onclick=()=>{$('answer').textContent=(v===a?'答对了。':'再想一下。')+l};$('opts').append(el)}
-Array.from($('days').children).forEach((el,j)=>{el.className=(j===i?'active ':'')+(j===now?'now':'');if(i===j)$('days').scrollLeft=el.offsetLeft-$('days').offsetLeft-80});draw(2)}
+$('chart').innerHTML=s;$('note').textContent=['找金色虚线对应的局部最高点。右边尚未越过它。','第 15 根已收在前高上方。先写判断，再看两种后续。','A · 回落时收盘仍在虚线上方，随后继续上行。','B · 盘中一度创新高，收盘却跌回虚线下方，随后继续下行。'][n]}
+steps.forEach((b,i)=>b.onclick=()=>draw(i));$('hide').onclick=()=>draw(phase>=2?1:2)
+function show(i){idx=i;refresh();let [t,q,a,b,l]=lessons[i];$('title').textContent=t;$('day').textContent='DAY '+String(i+1).padStart(2,'0')+'　/　'+new Date(Date.UTC(2026,11,24+i)).toISOString().slice(0,10);$('q').textContent=q;$('lesson').textContent='复盘要点 · '+l;$('answer').textContent='';$('opts').replaceChildren();for(let v of (i%3===0||i%5===0?[b,a]:[a,b])){let el=document.createElement('button');el.textContent=v;el.onclick=()=>{if(!(i in data.scores)){data.scores[i]=v===a;save();stats()}$('answer').textContent=(v===a?'答对了。':'再想一下。')+l};$('opts').append(el)}
+Array.from($('days').children).forEach((el,j)=>{el.className=(j===i?'active ':'')+(j===now?'now':'');if(i===j)$('days').scrollLeft=el.offsetLeft-$('days').offsetLeft-80});draw(1);stats()}
 lessons.forEach((_,i)=>{let b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.onclick=()=>show(i);$('days').append(b)})
 function tick(){let d=Math.min(30,Math.max(0,Math.floor((Date.now()+28800000-Date.UTC(2026,11,24))/86400000)));if(d!==now){now=d;show(d)}}
 tick();setInterval(tick,30000);$('today').onclick=()=>show(now)

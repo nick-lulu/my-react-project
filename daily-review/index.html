@@ -1,8 +1,23 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Trading Lab 2.0 · 每日一课</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#0b1018;color:#edf2fc;font:16px/1.65 system-ui,sans-serif;max-width:1150px;padding:0 4% 50px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px;border-bottom:1px solid #253043}strong{color:#57e1bb}small,nav,footer{color:#a0aec5;font-size:14px}h1{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:10px 0 22px}nav{margin-top:26px}button,select{background:#1d293c;color:#dfe8f8;border:1px solid #344158;padding:9px 13px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}button:hover,button.active{background:#62e1bc;color:#071714;border-color:transparent}article,aside,section{background:#121b29;border:1px solid #253145;border-radius:18px;padding:22px}main{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}svg{display:block;width:100%;margin:12px 0}h2{font-size:20px;margin:5px 0}p{margin:8px 0;color:#c4cfe2}section,footer{margin-top:16px}aside button{display:block;width:100%;margin-top:10px;text-align:left}.steps{display:flex;gap:6px}.steps button{flex:1;padding:9px 2px}#note{min-height:54px}#days{display:flex;gap:7px;overflow:auto;padding:10px 0;scrollbar-width:thin}#days button{flex:none}#days .now{border-color:#61e5bc}#answer{color:#72e4c4}b{letter-spacing:.03em}summary{cursor:pointer;color:#abc1e1}details{margin-top:14px}#brand{display:flex;align-items:center;gap:10px}i{display:block;width:27px;height:29px;background:linear-gradient(90deg,#62e1bc 23%,transparent 23% 38%,#62e1bc 38% 61%,transparent 61% 76%,#62e1bc 76%);clip-path:polygon(0 55%,38% 55%,38% 22%,76% 22%,76% 0,100% 0,100% 76%,61% 76%,61% 100%,0 100%)}@media(max-width:780px){main{display:block}aside{margin-top:14px}article,aside,section{padding:15px}header{height:62px}nav{margin-top:16px}.row{flex-wrap:wrap}#note{min-height:78px}}
-a{color:#62e1bc}main>*{min-width:0}#days{max-width:100%}#brand{flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metrics div{border-left:2px solid #37506c;padding-left:12px}.metrics b{display:block;font-size:22px}#days .done{box-shadow:inset 0 -3px #62e1bc}#days .miss{box-shadow:inset 0 -3px #ff8392}#errors button{margin:5px 6px 5px 0}#practice{margin:0 0 18px;color:#d1dbec}h1{margin-bottom:6px}details p{font-size:16px}textarea{width:100%;background:#0b1018;border:1px solid #344158;border-radius:10px;color:white;padding:14px;font:inherit}#sim{font:inherit;width:100%;background:#0b1018;color:white;border:1px solid #344158;border-radius:10px;padding:12px}#table{font-size:15px;color:#aac2de}button:focus-visible{outline:2px solid #ffc857}</style>
-<header><b id=brand><i></i>Trading Lab <strong>2.0</strong></b><small>每日一课</small></header>
+a{color:#62e1bc}main>*{min-width:0}#days{max-width:100%}#brand{flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metrics div{border-left:2px solid #37506c;padding-left:12px}.metrics b{display:block;font-size:22px}#days .done{box-shadow:inset 0 -3px #62e1bc}#days .miss{box-shadow:inset 0 -3px #ff8392}#errors button{margin:5px 6px 5px 0}#practice{margin:0 0 18px;color:#d1dbec}h1{margin-bottom:6px}details p{font-size:16px}textarea{width:100%;background:#0b1018;border:1px solid #344158;border-radius:10px;color:white;padding:14px;font:inherit}#sim{font:inherit;width:100%;background:#0b1018;color:white;border:1px solid #344158;border-radius:10px;padding:12px}#table{font-size:15px;color:#aac2de}button:focus-visible{outline:2px solid #ffc857}#structure{margin-bottom:32px}#pathChart{max-width:690px;margin:auto}#choices{display:flex;gap:8px;margin-top:12px}#choices button{flex:1;padding:9px 3px}button:disabled:not(.active){opacity:.68;cursor:default}#reason{margin:12px 0}#structure summary{color:#83b8ff}#structure{scroll-margin:10px}@media(max-width:560px){#choices{flex-direction:column}}</style>
+<header><b id=brand><i></i>Trading Lab <strong>2.0</strong></b><small>每日一课</small></header><section id="structure">
+<div class=row><strong>专项训练　/　走势判断</strong><small id="progress"></small></div>
+<h2>跌得多，止跌了，还是已经转涨？</h2>
+<p>固定看 15 分钟收盘价。每题都从 100 开始，先找最低点，再选证据支持的最强结论。</p>
+<details><summary>先学判定方法　·　约 30 秒</summary>
+<p>① 算幅度。从 100 跌到 90，跌幅是 10%。跌幅只描述经过，不能说明底部在哪里。</p>
+<p>② 看低点。找到图中最低收盘价，观察之后是否连续 3 根收盘都没有更低。满足就记为暂时止跌。3 根是本练习约定，方便统一打分。</p>
+<p>③ 比较波峰和波谷。高于左右两个相邻收盘价的是波峰，低于两边的是波谷。首尾不算。止跌后，最近两个波峰和两个波谷都依次抬高，且最新收盘没有跌破最近波谷，才选局部上涨。</p>
+<p>先检查③，再看②，否则选①。此处只用收盘价，未考虑盘中影线。这套简化规则仅用于读图，不能预测下一根。</p>
+<a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/basic-concepts-trend">波峰与波谷的基本概念 ↗</a></details>
+<svg id="pathChart" viewBox="0 0 520 215" role="img"></svg>
+<div class=row><small>模拟走势 · 每点 15 分钟</small><small id=drop></small></div>
+<div id=choices><button>① 仅确认下跌</button><button>② 暂时止跌</button><button>③ 局部上涨</button></div>
+<div id="reason" aria-live="polite"></div>
+<div class=row><button id=backCase>上一题</button><small id=grade></small><button id=nextCase>下一题 →</button></div>
+</section>
 <nav><strong id=day></strong><button id=today>回到今天</button></nav><h1 id=title></h1>
 <p id=practice></p><main><article><div class=row><b>双路径回放 <small>5 分钟 · 模拟</small></b><button id=hide>隐藏后续走势</button></div>
 <svg viewBox="0 0 560 300" id=chart role=img aria-label="模拟价格与局部前高"></svg>
@@ -103,4 +118,38 @@ lessons.forEach((_,i)=>{let b=document.createElement('button');b.textContent=Str
 function tick(){let d=Math.min(30,Math.max(0,Math.floor((Date.now()+28800000-Date.UTC(2026,11,24))/86400000)));if(d!==now){now=d;show(d)}}
 tick();setInterval(tick,30000);$('today').onclick=()=>show(now)
 
-</script></html>
+;(()=>{
+const series=[
+[[100,96,98,93,95,90,91,90,89,90],'最后虽反弹到 90，但 89 刚创最低收盘，之后只有一根。','若下一根收 88，观察窗口重新开始。'],
+[[100,96,98,93,95,90,93,91,92,91],'90 后已有四根没创新低。波峰从 93 降至 92，买方还没把高点推上去。','低点守住，也可能只是横盘。'],
+[[100,96,98,93,95,90,93,91,96,94],'低点 90 → 91，高点 93 → 96，最后回落到 94 仍高于 91。','仍比起点低 6%，同时已经出现局部上涨。'],
+[[100,95,97,90,94,92,93,92,96],'96 在最右端，右侧还没有收盘价，无法确认波峰。最近两个已确认低点也都是 92。','一次冲高不能替代更高的低点。'],
+[[100,95,97,90,93,91,96,94,98,93],'最近高点和低点都曾抬高，最后收在 93，已经跌破最近波谷 94。最低收盘 90 仍未被跌破。','原先成立的上涨判断也要随新证据修正。'],
+[[100,96,98,90,93,92,94,93,95,94],'高点 94 → 95，低点 92 → 93。最近一根回落，结构仍满足本题的上涨定义。','最后一根下跌和局部上涨可以同时发生。'],
+[[100,96,97,92,94,91,93,90,95],'从 90 直接反弹到 95，幅度很大，但只有一根。','反弹速度不能代替观察时间。'],
+[[100,95,97,89,92,90,93,91,94,92],'从 100 最多跌了 11%。低点 90 → 91，高点 93 → 94。','较大的累计跌幅与较短周期的上涨并不矛盾。']]
+let n=0,answers=[]
+function info(a){let h=[],l=[],min=Math.min(...a)
+for(let i=1;i<a.length-1;i++){if(a[i]>Math.max(a[i-1],a[i+1]))h.push(i);if(a[i]<Math.min(a[i-1],a[i+1]))l.push(i)}
+let up=x=>x.length>=2&&a[x.at(-1)]>a[x.at(-2)]
+let type=a.length-1-a.indexOf(min)<3?0:up(h)&&up(l)&&a.at(-1)>=a[l.at(-1)]?2:1
+return {h,l,min,type}}
+const buttons=Array.from(document.querySelectorAll('#choices button'))
+function render(){
+let [a,why,exception]=series[n],{h,l,min,type}=info(a),done=answers[n]!==undefined
+let pts=a.map((v,i)=>[28+i*464/(a.length-1),36+(100-v)*12])
+let svg='<path stroke="#334259" stroke-dasharray="5 5" d="M20 36H500 M20 96H500 M20 156H500"/><polyline fill="none" stroke="#91acfa" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'
+pts.forEach(([x,y],i)=>{let high=h.includes(i),low=l.includes(i),color=done&&high?'#ffc96c':done&&low?'#5ee4c0':'#edf2fc'
+svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/><text x="'+x+'" y="'+(y+(low||i===a.length-1&&a[i]<a[i-1]?28:-13))+'" font-size="20" text-anchor="middle" fill="'+color+'">'+a[i]+'</text>'})
+$('pathChart').innerHTML=svg;$('pathChart').setAttribute('aria-label','模拟收盘价 '+a.join('、'))
+$('progress').textContent=(n+1)+' / '+series.length
+$('drop').textContent='最大跌幅 '+(100-min)+'%　当前跌幅 '+(100-a.at(-1))+'%'
+buttons.forEach((b,i)=>{b.disabled=done;b.className=done&&type===i?'active':'';b.onclick=()=>{if(answers[n]===undefined){answers[n]=i;render()}}})
+$('reason').innerHTML=done?'<p><strong>'+(answers[n]===type?'判断正确':'你选了 '+buttons[answers[n]].textContent+'，再看标出的峰谷')+'</strong></p><small>黄色数字为波峰，绿色数字为波谷</small><p>'+why+'</p><p>'+exception+'</p>':'<p>先独立判断，选完显示波峰、波谷和理由。</p>'
+$('grade').textContent='本轮答对 '+answers.filter((v,i)=>v===info(series[i][0]).type).length+' / '+answers.filter(v=>v!==undefined).length
+$('backCase').disabled=n===0;$('nextCase').disabled=!done;$('nextCase').textContent=n===series.length-1?'再练一轮':'下一题 →'
+}
+$('backCase').onclick=()=>{if(n>0){n--;render()}}
+$('nextCase').onclick=()=>{n++;if(n===series.length){answers=[];n=0}render()}
+render()
+})()</script></html>

@@ -2,7 +2,34 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#0b1018;color:#edf2fc;font:16px/1.65 system-ui,sans-serif;max-width:1150px;padding:0 4% 50px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px;border-bottom:1px solid #253043}strong{color:#57e1bb}small,nav,footer{color:#a0aec5;font-size:14px}h1{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:10px 0 22px}nav{margin-top:26px}button,select{background:#1d293c;color:#dfe8f8;border:1px solid #344158;padding:9px 13px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}button:hover,button.active{background:#62e1bc;color:#071714;border-color:transparent}article,aside,section{background:#121b29;border:1px solid #253145;border-radius:18px;padding:22px}main{display:grid;grid-template-columns:1.85fr 1fr;gap:16px}svg{display:block;width:100%;margin:12px 0}h2{font-size:20px;margin:5px 0}p{margin:8px 0;color:#c4cfe2}section,footer{margin-top:16px}aside button{display:block;width:100%;margin-top:10px;text-align:left}.steps{display:flex;gap:6px}.steps button{flex:1;padding:9px 2px}#note{min-height:54px}#days{display:flex;gap:7px;overflow:auto;padding:10px 0;scrollbar-width:thin}#days button{flex:none}#days .now{border-color:#61e5bc}#answer{color:#72e4c4}b{letter-spacing:.03em}summary{cursor:pointer;color:#abc1e1}details{margin-top:14px}#brand{display:flex;align-items:center;gap:10px}i{display:block;width:27px;height:29px;background:linear-gradient(90deg,#62e1bc 23%,transparent 23% 38%,#62e1bc 38% 61%,transparent 61% 76%,#62e1bc 76%);clip-path:polygon(0 55%,38% 55%,38% 22%,76% 22%,76% 0,100% 0,100% 76%,61% 76%,61% 100%,0 100%)}@media(max-width:780px){main{display:block}aside{margin-top:14px}article,aside,section{padding:15px}header{height:62px}nav{margin-top:16px}.row{flex-wrap:wrap}#note{min-height:78px}}
 a{color:#62e1bc}main>*{min-width:0}#days{max-width:100%}#brand{flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metrics div{border-left:2px solid #37506c;padding-left:12px}.metrics b{display:block;font-size:22px}#days .done{box-shadow:inset 0 -3px #62e1bc}#days .miss{box-shadow:inset 0 -3px #ff8392}#errors button{margin:5px 6px 5px 0}#practice{margin:0 0 18px;color:#d1dbec}h1{margin-bottom:6px}details p{font-size:16px}textarea{width:100%;background:#0b1018;border:1px solid #344158;border-radius:10px;color:white;padding:14px;font:inherit}#sim{font:inherit;width:100%;background:#0b1018;color:white;border:1px solid #344158;border-radius:10px;padding:12px}#table{font-size:15px;color:#aac2de}button:focus-visible{outline:2px solid #ffc857}#structure{margin-bottom:32px}#pathChart{max-width:690px;margin:auto}#choices{display:flex;gap:8px;margin-top:12px}#choices button{flex:1;padding:9px 3px}button:disabled:not(.active){opacity:.68;cursor:default}#reason{margin:12px 0}#structure summary{color:#83b8ff}#structure{scroll-margin:10px}@media(max-width:560px){#choices{flex-direction:column}}</style>
-<header><b id=brand><i></i>Trading Lab <strong>2.0</strong></b><small>每日一课</small></header><section id="structure">
+<header><b id=brand><i></i>Trading Lab <strong>2.0</strong></b><small>每日一课</small></header><section id="reversal" style="max-width:760px;margin:18px auto">
+<div class=row><strong>12.26　/　读图练习</strong><small>SUPERUSDT · 22:23</small></div>
+<h2>低位金叉后，怎么判断反转？</h2>
+<p>① 看动能。2 小时 StochRSI 快线从低位上穿慢线，动能回升。这根 K 线尚未收盘，交叉仍可能消失。</p>
+<svg viewBox="0 0 400 78" role="img" aria-label="金叉示意，快线34.35，慢线16.52">
+<path d="M6 27 L70 52 138 64 190 62 240 56 283 46" fill="none" stroke="#bd9bff" stroke-width="3"/>
+<path d="M6 12 L70 48 138 70 190 58 240 38 283 9" fill="none" stroke="#ffcd68" stroke-width="3"/>
+<text x="293" y="17" fill="#ffcd68">快线 34.35</text><text x="293" y="53" fill="#bd9bff">慢线 16.52</text></svg>
+<p>② 看突破。15 分钟前高为 0.10149，截图时最新价为 0.10084。后续能否收在前高上方？</p>
+<small>15 分钟结构示意 · 彩色部分为模拟路径</small>
+<svg viewBox="0 0 400 182" role="img" aria-label="两种模拟走势共用同一前高和前低">
+<path d="M4 97 H396" stroke="#91a4bf" stroke-dasharray="5 5"/>
+<path d="M5 115 L45 163 101 97 157 139 186 116" fill="none" stroke="#bac9df" stroke-width="3"/>
+<text x="6" y="83" fill="#bac9df">前高 0.10149</text><text x="132" y="163" fill="#bac9df">前低</text>
+<g id="rvA" fill="#62e1bc"><path d="M186 116 L240 44 303 91 389 16" fill="none" stroke="#62e1bc" stroke-width="4"/><text x="204" y="31">收在上方</text><text x="258" y="124">回踩后再创新高</text></g>
+<g id="rvB" fill="#ff9099" style="display:none"><path d="M186 116 L240 44 303 127 342 107 390 163" fill="none" stroke="#ff9099" stroke-width="4"/><text x="204" y="31">收在上方</text><text x="214" y="155">跌回下方</text></g></svg>
+<div style="display:flex;gap:6px" id="rvSwitch"><button>遮住后续</button><button>A 守住</button><button>B 跌回</button></div>
+<p id="rvNote" aria-live="polite"></p>
+<small>④ 比较低点。把这次回踩低点与突破前的波谷比较。低点和高点都抬高，局部反转的证据才更充分。15 分钟走势不能直接确认 2 小时反转。</small>
+</section>
+<script>
+(()=>{const buttons=[...document.querySelectorAll('#rvSwitch button')];function show(n){
+document.getElementById('rvA').style.display=n===1?'':'none';
+document.getElementById('rvB').style.display=n===2?'':'none';
+buttons.forEach((b,i)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',String(n===i))});
+document.getElementById('rvNote').textContent=['③ 看回踩。如果下一根收在前高上方，你还需要看到什么？点 A、B 比较。','③ 看回踩。突破后回落到前高附近，收盘仍在上方，随后超过突破时的高点。','③ 看回踩。虽然一度收在前高上方，随后又收回下方，反弹也未能收复前高。'][n]}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(1)})()
+</script><section id="structure">
 <div class=row><strong>专项训练　/　走势判断</strong><small id="progress"></small></div>
 <h2>跌得多，止跌了，还是已经转涨？</h2>
 <p>固定看 15 分钟收盘价。每题都从 100 开始，先找最低点，再选证据支持的最强结论。</p>
